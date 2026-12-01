@@ -22,6 +22,13 @@ BIO = (
 
 
 def main() -> None:
+    # Self-check the gate the entry must pass: 1-160 UTF-8 characters,
+    # one line, not only white space. Fail loudly instead of writing
+    # a file the scorer would mark invalid.
+    if not 1 <= len(BIO) <= 160:
+        raise SystemExit(f"bio is {len(BIO)} characters, outside the 1-160 gate")
+    if "\n" in BIO or not BIO.strip():
+        raise SystemExit("bio must be exactly one non-blank line")
     out_path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     out_dir = os.path.dirname(out_path)
     if out_dir:
